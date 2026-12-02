@@ -3,7 +3,16 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="{% static 'base.css' %}">
+        <title>
+            {% block title %}
+                Diccionario bilingüe mapudungún-español - Laboratorios Kimpeyüm
+            {% endblock %}
+        </title>
+
+        {% block head %}
+        {% endblock %}
     </head>
     
     <body>
@@ -13,7 +22,7 @@
             </header>
             
             <main class="content" role="main">
-                {% block base_content %}
+                {% block content %}
                 {% endblock %}
             </main>
             

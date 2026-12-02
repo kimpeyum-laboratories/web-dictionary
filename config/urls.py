@@ -17,7 +17,7 @@ Including another URLconf
 
 from django.contrib import admin
 from django.shortcuts import render
-from django.urls import path
+from django.urls import include, path
 
 
 def index_debug(request):
@@ -26,5 +26,6 @@ def index_debug(request):
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("", index_debug),
+    # path("", index_debug),
+    path("", include("dictionary.urls")),
 ]

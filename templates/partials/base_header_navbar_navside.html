@@ -5,20 +5,17 @@
 </style>
 
 <nav class="navbar" role="navigation">
-    <div class="navbar__container">
+    <div class="navbar__container border-bottom-background-darker">
         <img class="navbar-compact__image"/>
     
         <nav class="navbar-list">
             <img class="navbar__image"/>
-            
-            <a class="navbar-item">Example</a>
         </nav>
         
         <div class="navbar-toolbar__container">
             <nav class="navbar-list">
-                <a class="navbar-item">Example</a>
-                <a class="navbar-item">Example</a>
-                <a class="navbar-item">Example</a>
+                <a class="navbar-item">Ayuda</a>
+                <a class="navbar-item">Gramática</a>
             </nav>
 
             <button class="navbar-mobile__button" id="navbar-menu-button">
@@ -33,7 +30,7 @@
                 >
                     <path 
                         d="M0.75 1.25H17.25M0.75 8.25H17.25M0.75 15.25L17.25 15.25" 
-                        stroke="var(--color-primary-foreground)"
+                        stroke="var(--color-background-foreground)"
                         stroke-width="2" 
                         stroke-linecap="round" 
                         stroke-linejoin="round"
@@ -69,14 +66,26 @@
         </div>
 
         <nav class="navside-list">
-            <a class="navside-item">Example</a>
-            <a class="navside-item">Example</a>
-            <a class="navside-item">Example</a>
+            <a class="navside-item">Ayuda</a>
+            <a class="navside-item">Gramática</a>
         </nav>
         
         <footer>
             <nav class="navside-list">
-                <a class="footer-anchor">Example</a>
+                <h1 class="footer-section__title">Vínculos de interés</h1>
+
+                <a class="footer__anchor">
+                    Ejemplo
+                    <img class="icon" src="{% static 'vectors/external_primary_foreground.svg' %}" />
+                </a>
+                <a class="footer__anchor">
+                    Ejemplo
+                    <img class="icon" src="{% static 'vectors/external_primary_foreground.svg' %}" />
+                </a>
+                <a class="footer__anchor">
+                    Ejemplo
+                    <img class="icon" src="{% static 'vectors/external_primary_foreground.svg' %}" />
+                </a>
             </nav>
         </footer>
     </div>
