@@ -1,4 +1,4 @@
-.content-plus-side__container {
+.content-with-sidebar__container {
     display: grid;
     flex: 1;
     grid-template-columns: 56rem 16rem;
@@ -6,19 +6,19 @@
     margin-right: auto;
 }
 
-.content-side {
+.content-sidebar {
     border-left: 1px solid var(--color-background-darker);
     border-top: none;
 }
 
 @media (max-width: 56rem) {
-    .content-plus-side__container {
+    .content-with-sidebar__container {
         grid-template-columns: 1fr;
         margin-left: 0;
         margin-right: 0;
     }
 
-    .content-side {
+    .content-sidebar {
         border-left: none;
         border-top: 1px solid var(--color-background-darker);
     }

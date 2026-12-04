@@ -5,11 +5,14 @@ from shared.models import BaseUniqueModel
 
 
 class Source(BaseUniqueModel):
-    pass
+    language = models.CharField(db_index=True, max_length=24)
 
 
 class Entry(BaseUniqueModel):
-    pass
+    language = models.CharField(db_index=True, max_length=24)
+    url = models.SlugField(
+        allow_unicode=True, blank=True, max_length=255, null=False
+    )
 
 
 class EntryWrittenForm(BaseUniqueModel):
@@ -18,27 +21,22 @@ class EntryWrittenForm(BaseUniqueModel):
         on_delete=models.CASCADE,
         related_name="written_as",
     )
+    written_form = models.CharField(db_index=True, max_length=255)
+    phonetic_form = models.CharField(blank=True, max_length=255)
 
 
-class Resource(BaseUniqueModel):
-    # Represents a static resource.
-    source = models.ForeignKey(
-        Source,
-        null=True,
-        on_delete=models.SET_NULL,
-        related_name="resources",
-    )
-
-    class Meta:
-        abstract = True
-
-
-class EntryAudioForm(Resource):
+class EntryAudioForm(BaseUniqueModel):
     entry = models.ForeignKey(
         Entry,
         on_delete=models.CASCADE,
         related_name="pronounced_as",
     )
+    source = models.ForeignKey(
+        Source,
+        on_delete=models.PROTECT,
+        related_name="resources",
+    )
+    phonetic_form = models.CharField(blank=True, max_length=255)
 
 
 class Article(BaseUniqueModel):
@@ -53,18 +51,18 @@ class Article(BaseUniqueModel):
         Entry,
         null=True,
         on_delete=models.SET_NULL,
-        related_name="articled_where_entry",
+        related_name="articled_where_title",
     )
+    etymology = models.TextField(blank=True)
     source = models.ForeignKey(
         Source,
-        null=True,
-        on_delete=models.SET_NULL,
+        on_delete=models.PROTECT,
         related_name="articles",
     )
     subentries = models.ManyToManyField(
         Entry,
         blank=True,
-        related_name="articles_where_subentry",
+        related_name="articles_where_subtitle",
     )
 
 
@@ -74,6 +72,8 @@ class Sense(BaseUniqueModel):
         on_delete=models.CASCADE,
         related_name="senses",
     )
+    definition = models.TextField(blank=True)
+    note = models.TextField(blank=True)
 
 
 class Example(BaseUniqueModel):
@@ -82,6 +82,8 @@ class Example(BaseUniqueModel):
         on_delete=models.CASCADE,
         related_name="examples",
     )
+    note = models.TextField(blank=True)
+    translations = models.JSONField(blank=True, default=dict)
 
 
 class ExampleWrittenForm(BaseUniqueModel):
@@ -92,7 +94,7 @@ class ExampleWrittenForm(BaseUniqueModel):
     )
 
 
-class ExampleAudioForm(Resource):
+class ExampleAudioForm(BaseUniqueModel):
     example = models.ForeignKey(
         Example,
         on_delete=models.CASCADE,
