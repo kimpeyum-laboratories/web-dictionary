@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="sign-in__container">
+    {% if form.non_field_errors %}
+        <div class="sign-in__alert">
+            {% for error in form.non_field_errors %}
+                <div class="error">{{ error }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form class="sign-in">
+        {% csrf_token %}
+
+    </form>
+</div>
+{% endblock %}
