@@ -2,17 +2,11 @@
 
 {% block content %}
 <div class="sign-in__container">
-    {% if form.non_field_errors %}
-        <div class="sign-in__alert">
-            {% for error in form.non_field_errors %}
-                <div class="error">{{ error }}</div>
-            {% endfor %}
-        </div>
-    {% endif %}
 
-    <form class="sign-in">
+    <form class="sign-in" method="post" novalidate>
         {% csrf_token %}
 
+        <button type="submit" class="sign-in__submit">Iniciar sesión</button>
     </form>
 </div>
 {% endblock %}
