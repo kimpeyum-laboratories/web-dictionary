@@ -19,8 +19,6 @@
 
     --color-alert: red;
     --color-alert-background: color-mix(in srgb, var(--color-alert), white 80%);
-
-    --max-mobile-width: 56rem;
 }
 
 *, *::before, *::after {
@@ -88,7 +86,7 @@ input:focus {
 .content-with-sidebar__container {
     display: grid;
     flex: 1;
-    grid-template-columns: var(--max-mobile-width) 16rem;
+    grid-template-columns: 56rem 16rem;
     margin-left: auto;
     margin-right: auto;
 }
@@ -132,7 +130,7 @@ input:focus {
     font-weight: bold;
 }
 
-@media (max-width: var(--max-mobile-width)) {
+@media (max-width: 56rem) {
     body {
         overflow-x: hidden;
     }

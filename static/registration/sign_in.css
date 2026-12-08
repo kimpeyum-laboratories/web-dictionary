@@ -32,14 +32,14 @@
     width: 100%;
 }
 
-@media (max-width: var(--max-mobile-width)) {
+@media (max-width: 56rem) {
     .sign-in__wrapper {
-        flex: 0;
         padding-block: 0;
     }
 
     .sign-in__container {
         border: none;
+        height: 100%;
         width: 100%;
     }
 

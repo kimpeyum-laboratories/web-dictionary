@@ -83,7 +83,7 @@
     font-weight: bold;
 }
 
-@media (max-width: var(--max-mobile-width)) {
+@media (max-width: 56rem) {
     .navbar-list {
         display: none;
     }

@@ -42,7 +42,7 @@
     width: 16rem;
 }
 
-@media (max-width: var(--max-mobile-width)) {
+@media (max-width: 56rem) {
     .footer__container {
         align-items: flex-start;
         flex-direction: column;
