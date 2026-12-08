@@ -1,14 +1,14 @@
 {% if user.is_authenticated %}
-    <form method="post" action="{% url 'sign_out' %}">
+    <form method="post" action="{% url 'sign_out' %}" class="navbar-sign-in">
         {% csrf_token %}
-        <button type="submit" class="is-signed-in {{ style }}">
+        <button type="submit" class="klk-button klk-button--anchor is-signed-in {{ class }}">
             {% include 'svg/sign_in.svg' %}
-            <span>Cerrar sesión</span>
+            Cerrar sesión
         </button>
     </form>
 {% else %}
-    <a class="is-guest {{ style }}" href="{% url 'sign_in' %}">
+    <a class="klk-anchor--composite is-guest {{ class }}" href="{% url 'sign_in' %}">
         {% include 'svg/sign_in.svg' %}
-        <span>Iniciar sesión
+        Iniciar sesión
     </a>
 {% endif %}

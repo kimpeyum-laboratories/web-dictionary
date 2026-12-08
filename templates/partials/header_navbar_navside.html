@@ -1,32 +1,31 @@
 {% load static %}
 
 <style>
-    @import url('{% static "partials/base_header_navbar_navside.css" %}');
+    @import url('{% static "partials/header_navbar_navside.css" %}');
 </style>
 
 <nav class="navbar" role="navigation">
-    <div class="navbar__container">
+    <div class="navbar__container klk-header">
         <img class="navbar-compact__image">
 
         <nav class="navbar-list">
             <img class="navbar__image">
         </nav>
 
-        <div class="navbar-toolbar__container">
+        <div class="navbar-list__container navbar-header-end__container">
             <nav class="navbar-list">
                 <a class="navbar-list__item">Ayuda</a>
-                {% include 'partials/_sign_in_button.html' with style="navbar-list__item" %}
+            </nav>
+
+            <nav class="navbar-list">
+                {% include 'partials/_sign_in_button.html' with class="navbar-list__item" %}
 
                 {% if user.is_superuser %}
                     <a class="navbar-list__item">Panel de administración</a>
                 {% endif %}
             </nav>
 
-            <nav class="navbar-list">
-                
-            </nav>
-
-            <button class="navbar-mobile__button" id="navbar-menu-button">
+            <button class="klk-button" id="navbar-menu-button">
                 {% include 'svg/navigation_menu_hamburger.svg' %}
             </button>
         </div>
@@ -35,10 +34,10 @@
 
 <aside class="navside" id="navbar-menu" role="navigation">
     <div class="navside__container">
-        <div class="navside-topbar__container navbar__container">
+        <div class="navside-header__container klk-header">
             <img class="navside__image">
 
-            <button class="navside__button" id="navside-close-button">
+            <button class="navside__button klk-button" id="navside-close-button">
                 {% include 'svg/navigation_close.svg' %}
             </button>
         </div>
@@ -49,10 +48,10 @@
 
         <footer>
             <nav class="navside-list">
-                {% include 'partials/_sign_in_button.html' with style="footer__anchor" %}
+                {% include 'partials/_sign_in_button.html' with class="klk--underline" %}
             </nav>
         </footer>
     </div>
 </aside>
 
-<script src="{% static 'js/partials/base_header_navbar_navside.js' %}"></script>
+<script src="{% static 'js/partials/header_navbar_navside.js' %}"></script>

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block head %}
+    <link rel="stylesheet" href="{% static 'registration/login.css' %}">
+{% endblock %}
+
+{% block body %}
+    <div class="login__wrapper">
+        <div class="login-form__container">
+            {% include 'svg/sign_in.svg' %}
+
+            <h1 class="login-form__heading">Inicio de sesión</h1>
+
+            {% if form.non_field_errors %}
+                <div class="klk-form__alert">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form class="login-form" action="{% url 'sign_in' %}" method="post" novalidate>
+                {% csrf_token %}
+
+                {% include 'registration/partials/_login_field.html' with field=form.username %}
+                {% include 'registration/partials/_login_field.html' with field=form.password %}
+                {% include 'registration/partials/_login_checkbox_field.html' with field=form.remember_me %}
+
+                <button type="submit" class="login-form__submit klk-button klk-field">
+                    Iniciar sesión
+                </button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

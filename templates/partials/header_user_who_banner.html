@@ -2,12 +2,12 @@
 
 {% if user.is_authenticated %}
     <style>
-        @import url('{% static "partials/base_header_user_who_banner.css" %}');
+        @import url('{% static "partials/header_user_who_banner.css" %}');
     </style>
 
     <div class="user-who-banner__container">
         <p>
-            Ahora has iniciado sesión como <b>{{ user.username }}</b>
+            <b>{{ user.username }}</b>
             {% if user.groups.first %}
                 ({{ user.groups.first.name }})
             {% endif %}

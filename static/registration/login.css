@@ -1,4 +1,4 @@
-.sign-in__wrapper {
+.login__wrapper {
     align-items: center;
     display: flex;
     flex: 1;
@@ -6,44 +6,42 @@
     padding-block: 0.66rem;
 }
 
-.sign-in__container {
-    background: white;
+.login-form__container {
+    background: var(--color-background);
     border: 1px solid var(--color-background-darker);
     padding: 2rem;
 }
 
-.sign-in__heading {
+.login-form__heading {
     font-size: 1.66rem;
     padding-top: 1rem;
 }
 
-.sign-in__field {
-    font-size: 1rem;
+.login-form__field {
     height: 2.33rem;
     width: 32rem;
 }
 
-.sign-in__submit {
+.login-form__submit {
     background: var(--color-primary);
     color: var(--color-primary-foreground);
-    font-size: 1rem;
-    margin-top: 1rem;
-    padding: 0.5rem;
+    justify-content: center;
+    padding-block: 0.5rem;
     width: 100%;
 }
 
 @media (max-width: 56rem) {
-    .sign-in__wrapper {
+    .login__wrapper {
         padding-block: 0;
     }
 
-    .sign-in__container {
+    .login-form__container {
         border: none;
         height: 100%;
         width: 100%;
     }
 
-    .sign-in__field {
+    .login-form__field {
         width: 100%;
     }
 }

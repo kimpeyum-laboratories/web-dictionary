@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="klk-content-and-sidebar__container">
+    <div>
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <aside class="klk-sidebar-right">
+        <div class="klk-sidebar-right__container">
+            {% block sidebar %}
+            {% endblock %}
+        </div>
+    </aside>
+</div>
+{% endblock %}

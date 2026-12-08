@@ -7,7 +7,7 @@ from .forms import SignInForm
 
 
 class SignInView(LoginView):
-    template_name = "registration/sign_in.html"
+    template_name = "registration/login.html"
     authentication_form = SignInForm
     redirect_authenticated_user = True
 

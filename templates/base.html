@@ -16,22 +16,22 @@
     </head>
     
     <body>
-        <div class="page__wrapper" id="page-wrapper">
+        <div class="klk-page__wrapper" id="page-wrapper">
             <header role="banner">
-                {% include 'partials/base_header_user_who_banner.html' %}
-                {% include 'partials/base_header_navbar_navside.html' %}
+                {% include 'partials/header_user_who_banner.html' %}
+                {% include 'partials/header_navbar_navside.html' %}
 
                 {% block header %}
                 {% endblock %}
             </header>
-            
-            <main class="content" role="main">
-                {% block content %} 
+
+            <main class="klk-body" role="main">
+                {% block body %} 
                 {% endblock %}
             </main>
-            
+
             <footer>
-                {% include 'partials/base_footer.html' %}
+                {% include 'partials/footer.html' %}
             </footer>
         </div>
     </body>

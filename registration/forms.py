@@ -12,7 +12,7 @@ class SignInForm(AuthenticationForm):
         label="Usuario",
         widget=forms.TextInput(
             attrs={
-                "class": "form__field sign-in__field",
+                "class": "klk-input__input login-form__field",
                 "placeholder": "Escribe tu nombre de usuario",
                 "autocomplete": "username",
             }
@@ -22,7 +22,7 @@ class SignInForm(AuthenticationForm):
         label="Contraseña",
         widget=forms.PasswordInput(
             attrs={
-                "class": "form__field sign-in__field",
+                "class": "klk-input__input login-form__field",
                 "placeholder": "Escribe tu contraseña",
                 "autocomplete": "password",
             }
