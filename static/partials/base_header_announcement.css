@@ -1,0 +1,13 @@
+.announcement__container {
+    align-items: center;
+    background: var(--color-primary-light);
+    color: var(--color-primary-foreground);
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.announcement__heading {
+    font-weight: bold;
+}

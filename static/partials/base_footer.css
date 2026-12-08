@@ -1,3 +1,8 @@
+.footer__wrapper {
+    background: white;
+    border-top: 1px solid var(--color-background-darker);
+}
+
 .footer__container {
     padding: 1.66rem;
     margin-inline: auto;
@@ -17,8 +22,9 @@
     padding-inline: 1rem;
 }
 
-.footer-section__title {
+.footer-section__heading {
     font-size: 1.33rem;
+    font-weight: normal;
 }
 
 .footer-compact__container {
@@ -36,11 +42,7 @@
     width: 16rem;
 }
 
-.footer-compact__anchor {
-    text-decoration: underline;
-}
-
-@media (max-width: 56rem) {
+@media (max-width: var(--max-mobile-width)) {
     .footer__container {
         align-items: flex-start;
         flex-direction: column;

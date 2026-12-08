@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% load static %}
+
+    <style>
+        @import url('{% static "registration/sign_in.css" %}');
+    </style>
+
+    <div class="sign-in__wrapper">
+        <div class="sign-in__container">
+            {% include 'svg/sign_in.svg' %}
+
+            <h1 class="sign-in__heading">Sign in</h1>
+
+            {% if form.non_field_errors %}
+                <div class="form__alert">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form class="sign-in" action="{% url 'sign_in' %}" method="post" novalidate>
+                {% csrf_token %}
+
+                <div class="form-field__container">
+                    <label for="{{ form.username.id_for_label }}" class="form__label-block">
+                        {{ form.username.label }}
+                    </label>
+                    {{ form.username }}
+
+                    {% if form.username.errors %}
+                        <div class="form-field__alert">
+                            {% for error in form.username.errors %}
+                                <p>{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="form-field__container">
+                    <label for="{{ form.password.id_for_label }}" class="form__label-block">
+                        {{ form.password.label }}
+                    </label>
+                    {{ form.password }}
+
+                    {% if form.password.errors %}
+                        <div class="form-field__alert">
+                            {% for error in form.password.errors %}
+                                <p>{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="form-field__container">
+                    {{ form.remember_me }}
+                    <label for="{{ form.remember_me.id_for_label }}" class="form__label">
+                        {{ form.remember_me.label }}
+                    </label>
+
+                    {% if form.remember_me.errors %}
+                        <div class="form__alert">
+                            {% for error in form.remember_me.errors %}
+                                <p>{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="sign-in__submit">
+                    Sign in
+                </button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

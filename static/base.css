@@ -1,5 +1,3 @@
-@import url("dictionary/base.css");
-
 :root {
     --color-primary: #0135AD;
     --color-primary-light: color-mix(in srgb, var(--color-primary), white 20%);
@@ -18,12 +16,24 @@
     --color-background-foreground-light: color-mix(in srgb, var(--color-primary), white 20%);
     --color-background-foreground-lighter: color-mix(in srgb, var(--color-primary), white 40%);
     --color-background-foreground-lightest: color-mix(in srgb, var(--color-primary), white 60%);
+
+    --color-alert: red;
+    --color-alert-background: color-mix(in srgb, var(--color-alert), white 80%);
+
+    --max-mobile-width: 56rem;
 }
 
 *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+}
+
+a {
+    color: currentColor;
+    cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
 }
 
 body {
@@ -36,26 +46,30 @@ body {
 }
 
 button {
+    align-content: center;
+    appearance: none;
     background: transparent;
     border: none;
+    border-radius: 0.16rem;
+    color: currentColor;
     cursor: pointer;
+    display: flex;
+    font: inherit;
+    gap: 0.23rem;
+    justify-content: center;
     -webkit-appearance: button;
 }
 
-.border-background-darker {
-    border: 1px solid var(--color-background-darker);
+input {
+    border-radius: 0.16rem;
+    outline-offset: 0px;
+    transition:
+        outline-offset .25s ease, 
+        outline-color .25s ease;
 }
 
-.border-bottom-background-darker {
-    border-bottom: 1px solid var(--color-background-darker);
-}
-
-.border-top-background-darker {
-    border-top: 1px solid var(--color-background-darker);
-}
-
-.content-padding-generic {
-    padding: 2rem;
+input:focus {
+    outline-offset: 2px;
 }
 
 .page__wrapper {
@@ -71,7 +85,54 @@ button {
     flex-direction: column;
 }
 
-@media (max-width: 56rem) {
+.content-with-sidebar__container {
+    display: grid;
+    flex: 1;
+    grid-template-columns: var(--max-mobile-width) 16rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.content-sidebar {
+    border-left: 1px solid var(--color-background-darker);
+    border-top: none;
+}
+
+.form-field__container {
+    margin-top: 1rem;
+}
+
+.form__field {
+    border: 1px solid var(--color-background-darker);
+    margin-top: 0.33rem;
+    padding-inline: 1rem;
+}
+
+.form__alert,
+.form-field__alert {
+    background: var(--color-alert-background);
+    border: 1px solid var(--color-alert);
+    color: var(--color-alert);
+    padding: 1rem;
+}
+
+.form-field__alert {
+    border-top: none;
+    padding: 0.33rem;
+    padding-inline: 1rem;
+}
+
+.form__label {
+    font-size: 0.875rem;
+}
+
+.form__label-block {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+
+@media (max-width: var(--max-mobile-width)) {
     body {
         overflow-x: hidden;
     }
@@ -82,5 +143,16 @@ button {
     
     .content {
         width: 100%;
+    }
+
+    .content-with-sidebar__container {
+        grid-template-columns: 1fr;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .content-sidebar {
+        border-left: none;
+        border-top: 1px solid var(--color-background-darker);
     }
 }

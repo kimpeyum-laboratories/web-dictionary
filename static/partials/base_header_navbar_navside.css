@@ -1,6 +1,7 @@
 .navbar__container {
     align-items: center;
-    background-color: var(--color-background);
+    background-color: white;
+    border-bottom: 1px solid var(--color-background-darker);
     color: var(--color-background-foreground);
     display: flex;
     height: 4rem;
@@ -13,7 +14,7 @@
     display: none;
 }
 
-.navbar-item {
+.navbar-list__item {
     margin-inline: 1rem;
     white-space: nowrap;
 }
@@ -22,6 +23,11 @@
 .navbar-toolbar__container {
     align-items: center;
     display: flex;
+}
+
+.navbar-sign-in {
+    display: inline;
+    margin: 0;
 }
 
 .navbar-toolbar__container {
@@ -57,6 +63,11 @@
 
 .navside-topbar__container {
     background: transparent;
+    border: none;
+}
+
+.navside__button {
+    color: var(--color-primary-foreground);
 }
 
 .navside-list {
@@ -67,12 +78,12 @@
     padding: 2rem;
 }
 
-.navside-item {
+.navside-list__item {
     font-size: 1.66rem;
     font-weight: bold;
 }
 
-@media (max-width: 56rem) {
+@media (max-width: var(--max-mobile-width)) {
     .navbar-list {
         display: none;
     }

@@ -1,0 +1,14 @@
+{% if user.is_authenticated %}
+    <form method="post" action="{% url 'sign_out' %}" class="navbar-sign-in">
+        {% csrf_token %}
+        <button type="submit" class="is-signed-in {{ style }}">
+            {% include 'svg/sign_in.svg' %}
+            Cerrar sesión
+        </button>
+    </form>
+{% else %}
+    <a class="is-guest {{ style }}" href="{% url 'sign_in' %}">
+        {% include 'svg/sign_in.svg' %}
+        Iniciar sesión
+    </a>
+{% endif %}

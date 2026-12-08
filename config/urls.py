@@ -26,6 +26,7 @@ def index_debug(request):
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    # path("", index_debug),
-    path("", include("dictionary.urls")),
+    path("", index_debug),
+    path("", include("registration.urls")),
+    # path("", include("dictionary.urls")),
 ]

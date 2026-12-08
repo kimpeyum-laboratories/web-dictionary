@@ -1,39 +1,39 @@
 {% load static %}
 
 <style>
-    @import url("{% static 'partials/base_footer.css' %}");
+    @import url('{% static "partials/base_footer.css" %}');
 </style>
 
-<div class="border-top-background-darker">
+<div class="footer__wrapper">
     <div class="footer__container">
         <div class="footer-section__container">
-            <h1 class="footer-section__title">Sobre el diccionario</h1>
-            
+            <h1 class="footer-section__heading">Sobre el diccionario</h1>
+
             <a class="footer__anchor">Ayuda</a>
             <a class="footer__anchor">Créditos</a>
-            <a class="footer__anchor">Ver índice</a>
         </div>
-        
+
         <div class="footer-section__container">
-            <h1 class="footer-section__title">Vínculos de interés</h1>
-            
+            <h1 class="footer-section__heading">Vínculos de interés</h1>
+
             <a class="footer__anchor" target="_blank" rel="noopener">
                 Ejemplo
-                <img class="icon" src="{% static 'vectors/external.svg' %}" />
+                {% include 'svg/navigation_open_new_window.svg' %}
             </a>
             <a class="footer__anchor" target="_blank" rel="noopener">
                 Ejemplo
-                <img class="icon" src="{% static 'vectors/external.svg' %}" />
+                {% include 'svg/navigation_open_new_window.svg' %}
             </a>
             <a class="footer__anchor" target="_blank" rel="noopener">
                 Ejemplo
-                <img class="icon" src="{% static 'vectors/external.svg' %}" />
+                {% include 'svg/navigation_open_new_window.svg' %}
             </a>
         </div>
-        
+
         <div class="footer-section__container">
             <p class="footer__policy">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+                dolore magna aliqua.
             </p>
         </div>
     </div>
@@ -41,10 +41,10 @@
 
 <div class="footer-compact__container">
     <nav class="footer-anchors__container">
-        <a class="footer-compact__anchor navbar-item">Aviso legal</a>
-        <a class="footer-compact__anchor navbar-item">Política de <i>cookies</i></a>
-        <a class="footer-compact__anchor navbar-item">Privacidad</a>
+        <a class="footer__anchor navbar-list__item">Aviso legal</a>
+        <a class="footer__anchor navbar-list__item">Política de <i>cookies</i></a>
+        <a class="footer__anchor navbar-list__item">Privacidad</a>
     </nav>
 
-    <img class="footer__image"/>
+    <img class="footer__image">
 </div>

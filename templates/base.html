@@ -18,11 +18,15 @@
     <body>
         <div class="page__wrapper" id="page-wrapper">
             <header role="banner">
+                {% include 'partials/base_header_user_who_banner.html' %}
                 {% include 'partials/base_header_navbar_navside.html' %}
+
+                {% block header %}
+                {% endblock %}
             </header>
             
             <main class="content" role="main">
-                {% block content %}
+                {% block content %} 
                 {% endblock %}
             </main>
             

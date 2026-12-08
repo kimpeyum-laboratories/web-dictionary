@@ -1,0 +1,17 @@
+<svg 
+  xmlns="http://www.w3.org/2000/svg" 
+  viewBox="0 0 16 16" 
+  width="16" 
+  height="16"
+>
+  <path 
+    d="M16 16H0v-4.8h1.2v3.6h13.6V1.2H1.2v3.6H0V0h16z" 
+    fill="currentColor"
+  />
+
+  <path 
+    d="M0 8h10.2M6.4 4.2 10.2 8l-3.8 3.8" 
+    fill="none" 
+    stroke="currentColor" 
+    stroke-width="1"/>
+</svg>
