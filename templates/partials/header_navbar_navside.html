@@ -21,7 +21,7 @@
                 {% include 'partials/_sign_in_button.html' with class="navbar-list__item" %}
 
                 {% if user.is_superuser %}
-                    <a class="navbar-list__item">Panel de administración</a>
+                    <a class="navbar-list__item" href="admin">Panel de administración</a>
                 {% endif %}
             </nav>
 
