@@ -176,6 +176,10 @@ body {
     text-decoration: underline;
 }
 
+.klk--underline:hover {
+    text-decoration: none;
+}
+
 @media (max-width: 56rem) {
     body {
         overflow-x: hidden;
