@@ -15,10 +15,15 @@
         <div class="navbar-toolbar__container">
             <nav class="navbar-list">
                 <a class="navbar-list__item">Ayuda</a>
+                {% include 'partials/_sign_in_button.html' with style="navbar-list__item" %}
+
+                {% if user.is_superuser %}
+                    <a class="navbar-list__item">Panel de administración</a>
+                {% endif %}
             </nav>
 
             <nav class="navbar-list">
-                {% include 'partials/_sign_in_button.html' with style="navbar-list__item" %}
+                
             </nav>
 
             <button class="navbar-mobile__button" id="navbar-menu-button">

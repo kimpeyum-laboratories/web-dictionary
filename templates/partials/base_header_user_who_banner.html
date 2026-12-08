@@ -7,7 +7,10 @@
 
     <div class="user-who-banner__container">
         <p>
-            You are now signed in as <b>{{ user.username }}</b>
+            Ahora has iniciado sesión como <b>{{ user.username }}</b>
+            {% if user.groups.first %}
+                ({{ user.groups.first.name }})
+            {% endif %}
         </p>
     </div>
 {% endif %}

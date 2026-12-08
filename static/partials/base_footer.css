@@ -35,7 +35,11 @@
 }
 
 .footer__anchor {
+    align-items: center;
     text-decoration: underline;
+    display: inline-flex;
+    gap: 0.23rem;
+    white-space: nowrap;
 }
 
 .footer__policy {

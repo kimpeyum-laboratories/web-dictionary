@@ -3,22 +3,27 @@ from django.contrib.auth.forms import AuthenticationForm
 
 
 class SignInForm(AuthenticationForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.error_messages["required"] = "Este campo es obligatorio."
+
     username = forms.CharField(
-        label="Username",
+        label="Usuario",
         widget=forms.TextInput(
             attrs={
                 "class": "form__field sign-in__field",
-                "placeholder": "Enter your username",
+                "placeholder": "Escribe tu nombre de usuario",
                 "autocomplete": "username",
             }
         ),
     )
     password = forms.CharField(
-        label="Password",
+        label="Contraseña",
         widget=forms.PasswordInput(
             attrs={
                 "class": "form__field sign-in__field",
-                "placeholder": "Enter your password",
+                "placeholder": "Escribe tu contraseña",
                 "autocomplete": "password",
             }
         ),
@@ -26,9 +31,11 @@ class SignInForm(AuthenticationForm):
     remember_me = forms.BooleanField(
         required=False,
         initial=False,
-        label="Keep me logged in",
+        label="Mantén mi sesión iniciada",
     )
     error_messages = {
-        "invalid_login": ("Please enter a correct username and password."),
-        "inactive": "This account is disabled.",
+        "invalid_login": (
+            "Comprueba tu contraseña y nombre de usuario e inténtelo de nuevo."
+        ),
+        "inactive": "Esta cuenta está deshabilitada.",
     }

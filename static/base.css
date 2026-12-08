@@ -44,18 +44,15 @@ body {
 }
 
 button {
-    align-content: center;
-    appearance: none;
     background: transparent;
     border: none;
     border-radius: 0.16rem;
     color: currentColor;
     cursor: pointer;
-    display: flex;
+    display: inline-flex;
     font: inherit;
-    gap: 0.23rem;
     justify-content: center;
-    -webkit-appearance: button;
+    -webkit-appearance: none;
 }
 
 input {
