@@ -1,11 +1,11 @@
-<div class="klk-field">
-    <label for="{{ field.id_for_label }}" class="klk-label">
+<div class="kpw-field">
+    <label for="{{ field.id_for_label }}" class="kpw-label">
         {{ field.label }}
     </label>
     {{ field }}
 
     {% if field.errors %}
-        <div class="klk-field__alert">
+        <div class="kpw-field__alert">
             {% for error in field.errors %}
                 <p>{{ error }}</p>
             {% endfor %}

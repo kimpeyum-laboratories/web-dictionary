@@ -13,7 +13,7 @@
             <h1 class="login-form__heading">Inicio de sesión</h1>
 
             {% if form.non_field_errors %}
-                <div class="klk-form__alert">
+                <div class="kpw-form__alert">
                     {% for error in form.non_field_errors %}
                         <p>{{ error }}</p>
                     {% endfor %}
@@ -27,7 +27,7 @@
                 {% include 'registration/partials/_login_field.html' with field=form.password %}
                 {% include 'registration/partials/_login_checkbox_field.html' with field=form.remember_me %}
 
-                <button type="submit" class="login-form__submit klk-button klk-field">
+                <button type="submit" class="login-form__submit kpw-button kpw-field">
                     Iniciar sesión
                 </button>
             </form>
