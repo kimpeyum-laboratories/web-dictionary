@@ -44,7 +44,7 @@ class EntryWrittenForm(BaseUniqueModel):
     script = models.ForeignKey(
         Script,
         on_delete=models.CASCADE,
-        related_name="entries",
+        related_name="written_forms",
     )
     written_form = models.CharField(db_index=True, max_length=255)
 
@@ -53,7 +53,7 @@ class Article(BaseUniqueModel):
     entry = models.ForeignKey(
         Entry,
         on_delete=models.PROTECT,
-        related_name="articled_where_title",
+        related_name="articles_where_title",
     )
     main_article = models.ForeignKey(
         "self",
