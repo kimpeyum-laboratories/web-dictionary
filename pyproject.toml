@@ -1,0 +1,31 @@
+[tool.black]
+line-length = 79
+target-version = ["py312"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py", "*_test.py", "tests.py"]
+testpaths = ["tests", "dictionary", "manage", "registration", "shared"]
+addopts = "--strict-markers -ra"
+markers = [
+    "unit: pruebas unitarias aisladas",
+    "integration: pruebas de integracion entre componentes",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["dictionary", "manage", "registration", "shared"]
+omit = [
+    "*/migrations/*",
+    "*/tests/*",
+    "*/tests.py",
+    "*/admin.py",
+    "*/apps.py",
+    "*/__init__.py",
+    "manage.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+fail_under = 70
