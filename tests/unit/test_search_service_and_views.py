@@ -9,7 +9,7 @@ from dictionary.search import ArticleSearchService, SearchResult
 @pytest.mark.django_db
 def test_search_service_partial_exact_empty_and_diacritics():
     repo = ArticleRepository()
-    repo.create_article(url="mapudungun", content="Idioma del pueblo mapuche")
+    repo.create_article(url="mapudungun", content="Idioma ancestral")
     repo.create_article(url="mapun", content="Hablar la lengua")
     repo.create_article(url="mapuche", content="Gente de la tierra")
     repo.create_article(url="rüpü", content="Camino o sendero")

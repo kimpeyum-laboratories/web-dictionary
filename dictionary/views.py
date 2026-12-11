@@ -6,6 +6,7 @@ from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render
 from django.views.decorators.http import require_GET
 
+from dictionary.search import ArticleSearchService
 from dictionary.services import ArticleConsultationService
 from shared.exceptions import ArticleNotFoundError
 from shared.http import serialize_article
@@ -115,6 +116,52 @@ def api_article_by_id(request, article_id):
                 published_html=result.published_html,
                 multimedia=list(result.multimedia),
             ),
+        },
+        status=200,
+    )
+
+
+def _render_search_html(result) -> str:
+    safe_query = html.escape(result.query)
+    if result.message:
+        content = f"<p>{html.escape(result.message)}</p>"
+    else:
+        items = "".join(
+            f'<li><a href="/entry/{html.escape(str(item.identifier))}/">'
+            f"{html.escape(item.url)} - {html.escape(item.content[:80])}</a>"
+            "</li>"
+            for item in result.articles
+        )
+        content = f"<ul>{items}</ul>"
+    return (
+        '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">'
+        f"<title>Búsqueda: {safe_query}</title></head><body>"
+        f"<h1>Resultados para {safe_query}</h1>{content}"
+        "</body></html>"
+    )
+
+
+@require_GET
+def search(request):
+    query = request.GET.get("q", "")
+    result = ArticleSearchService().search(query)
+    return HttpResponse(
+        _render_search_html(result),
+        status=200,
+        content_type="text/html; charset=utf-8",
+    )
+
+
+@require_GET
+def api_search(request):
+    query = request.GET.get("q", "")
+    result = ArticleSearchService().search(query)
+    return JsonResponse(
+        {
+            "query": result.query,
+            "count": result.count,
+            "articles": [serialize_article(item) for item in result.articles],
+            "message": result.message,
         },
         status=200,
     )
