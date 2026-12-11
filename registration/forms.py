@@ -1,8 +1,11 @@
+"""Formularios de autenticación y cambio obligatorio de contraseña."""
+
 from django import forms
-from django.contrib.auth.forms import AuthenticationForm
 
 
-class SignInForm(AuthenticationForm):
+class SignInForm(forms.Form):
+    """Formulario de inicio de sesión por usuario o correo."""
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         for field in self.fields.values():
@@ -13,7 +16,7 @@ class SignInForm(AuthenticationForm):
         widget=forms.TextInput(
             attrs={
                 "class": "kpw-input login-form__field",
-                "placeholder": "Escribe tu nombre de usuario",
+                "placeholder": "Escribe tu nombre de usuario o correo",
                 "autocomplete": "username",
             }
         ),
@@ -24,7 +27,7 @@ class SignInForm(AuthenticationForm):
             attrs={
                 "class": "kpw-input login-form__field",
                 "placeholder": "Escribe tu contraseña",
-                "autocomplete": "password",
+                "autocomplete": "current-password",
             }
         ),
     )
@@ -33,9 +36,41 @@ class SignInForm(AuthenticationForm):
         initial=False,
         label="Mantén mi sesión iniciada",
     )
-    error_messages = {
-        "invalid_login": (
-            "Comprueba tu contraseña y nombre de usuario e inténtelo de nuevo."
+
+
+class ChangeDefaultPasswordForm(forms.Form):
+    """Formulario para definir contraseña propia en el primer acceso."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.error_messages["required"] = "Este campo es obligatorio."
+
+    new_password = forms.CharField(
+        label="Nueva contraseña",
+        widget=forms.PasswordInput(
+            attrs={
+                "class": "kpw-input login-form__field",
+                "placeholder": "Escribe tu nueva contraseña",
+                "autocomplete": "new-password",
+            }
         ),
-        "inactive": "Esta cuenta está deshabilitada.",
-    }
+    )
+    confirm_password = forms.CharField(
+        label="Confirmar contraseña",
+        widget=forms.PasswordInput(
+            attrs={
+                "class": "kpw-input login-form__field",
+                "placeholder": "Repite tu nueva contraseña",
+                "autocomplete": "new-password",
+            }
+        ),
+    )
+
+    def clean(self):
+        cleaned = super().clean()
+        pwd = cleaned.get("new_password")
+        confirm = cleaned.get("confirm_password")
+        if pwd and confirm and pwd != confirm:
+            self.add_error("confirm_password", "Las contraseñas no coinciden.")
+        return cleaned
