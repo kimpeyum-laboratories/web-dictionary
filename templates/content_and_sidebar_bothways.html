@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="content-and-sidebar-bothways__container">
+    <aside class="sidebar-left">
+        <div class="sidebar-left__container">
+            {% block sidebar %}
+            {% endblock %}
+        </div>
+    </aside>
+
+    <div>
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <aside class="sidebar">
+        <div class="sidebar__container">
+            {% block sidebar %}
+            {% endblock %}
+        </div>
+    </aside>
+</div>
+{% endblock %}

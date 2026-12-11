@@ -7,7 +7,7 @@
         </button>
     </form>
 {% else %}
-    <a class="kpw-anchor--composite is-guest {{ class }}" href="{% url 'sign_in' %}">
+    <a class="kpw-anchor is-guest {{ class }}" href="{% url 'sign_in' %}">
         {% include 'svg/sign_in.svg' %}
         Iniciar sesión
     </a>

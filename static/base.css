@@ -1,28 +1,32 @@
-:root {
-    --color-primary: #0135AD;
-    --color-primary-light: color-mix(in srgb, var(--color-primary), white 20%);
-    --color-primary-lighter: color-mix(in srgb, var(--color-primary), white 40%);
-    --color-primary-lightest: color-mix(in srgb, var(--color-primary), white 60%);
-    
-    --color-primary-foreground: #FFFFFF;
-    --color-primary-foreground-dark: color-mix(in srgb, var(--color-primary-foreground), black 20%);
-    
-    --color-background: #FFFFFF;
-    --color-background-dark: color-mix(in srgb, var(--color-background), black 6%);
-    --color-background-darker: color-mix(in srgb, var(--color-background), black 13%);
-    --color-background-darkest: color-mix(in srgb, var(--color-background), black 20%);
-    
-    --color-background-foreground: #1F1F1F;
-    --color-background-foreground-light: color-mix(in srgb, var(--color-primary), white 20%);
-    --color-background-foreground-lighter: color-mix(in srgb, var(--color-primary), white 40%);
-    --color-background-foreground-lightest: color-mix(in srgb, var(--color-primary), white 60%);
+@import url(kolkopiw.css);
 
-    --color-alert: red;
-    --color-alert-background: color-mix(in srgb, var(--color-alert), white 80%);
+:root {
+    --color-primary: #0135ad;
+    --color-primary-foreground: #ffffff;
+    --color-primary-foreground-muted: color-mix(in srgb, var(--color-primary-foreground), black 20%);
+    --color-primary-subtle: color-mix(in srgb, --color-primary, white 10%);
+
+    --color-secondary: #75aadb;
+    --color-secondary-foreground: #1f1f1f;
+    --color-secondary-foreground-muted: color-mix(in srgb, var(--color-secondary-foreground), white 20%);
+    --color-secondary-subtle: color-mix(in srgb, --color-secondary, white 10%);
+    
+    --color-background: #ffffff;
+    --color-background-interactive: #eaecf0;
+    --color-background-interactive-subtle: color-mix(in srgb, --color-background-interactive-subtle, white 20%);
+    --color-background-border: color-mix(in srgb, var(--color-background), black 20%);
+    
+    --color-background-foreground: #1f1f1f;
+    --color-background-foreground-muted: color-mix(in srgb, var(--color-background-foreground), white 20%);
+
+    --color-alert: #ff0000;
+
+    --color-background-alert: color-mix(in srgb, var(--color-alert), white 80%);
+    --color-background-alert-subtle: color-mix(in srgb, var(--color-background-alert), white 10%);
     
     --font-size-medium: 0.875rem;
     
-    --transition-quick-duration: .25s;
+    --transition-duration: .25s;
 
 }
 
@@ -30,16 +34,6 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-}
-
-a {
-    color: currentColor;
-    cursor: pointer;
-    text-decoration: none;
-}
-
-a:hover {
-    text-decoration: underline;
 }
 
 body {
@@ -51,133 +45,24 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-.kpw-anchor--composite {
-    align-items: center;
-    display: inline-flex;
-    gap: 4px;
-}
-
-.kpw-body {
+.content {
     display: flex;
     flex: 1;
     flex-direction: column;
 }
 
-.kpw-button {
-    align-items: center;
-    background: transparent;
-    border-color: transparent;
-    border-radius: 2px;
-    border-width: 1px;
-    cursor: pointer;
-    display: inline-flex;
-    font-family: inherit;
-    gap: 4px;
-    white-space: nowrap;
-}
-
-.kpw-button--anchor {
-    background: transparent;
-    border: 0;
-    color: currentColor;
-    font: inherit;
-}
-
-.kpw-button--anchor:hover {
-    text-decoration: underline;
-}
-
-.kpw-checkbox__label {
-    display: inline-flex;
-    font-size: var(--font-size-medium);
-}
-
-.kpw-content-and-sidebar__container {
+.content-and-sidebar__container {
     display: grid;
     flex: 1;
     grid-template-columns: 56rem 16rem;
-    margin-left: auto;
-    margin-right: auto;
+    margin-inline: auto;
 }
 
-.kpw-field {
-    margin-top: 1rem;
-}
-
-.kpw-field__alert,
-.kpw-form__alert {
-    background: var(--color-alert-background);
-    border: 1px solid var(--color-alert);
-    color: var(--color-alert);
-    padding: 1rem;
-}
-
-.kpw-field__alert {
-    border-top: none;
-    padding: 0.33rem;
-    padding-inline: 1rem;
-}
-
-.kpw-header {
-    display: flex;
-    justify-content: space-between;
-    padding-inline: 2rem;
-}
-
-.kpw-input__input {
-    border-radius: 2px;
-    border-style: solid;
-    border-width: 1px;
-    font-size: var(--font-size-medium);
-    overflow: hidden;
-    padding: 0.25rem 0.5rem;
-}
-
-.kpw-input__input:enabled {
-    background-color: var(--color-background);
-    border-color: var(--color-background-darkest);
-    box-shadow: inset 0 0 0 1px transparent;
-    color: var(--color-background-foreground);
-    transition-property: background-color,color,border-color,box-shadow;
-    transition-duration: var(--transition-quick-duration);
-}
-
-.kpw-input__input:focus {
-    border-color: var(--color-primary);
-    box-shadow: inset 0 0 0 1px var(--color-primary);
-    outline: 0;    
-}
-
-.kpw-input__input:hover {
-    border-color: var(--color-background-foreground);
-}
-
-.kpw-label {
-    display: flex;
-    flex-direction: column;
-    font-size: var(--font-size-medium);
-    font-weight: bold;
-    padding-bottom: 0.25rem;
-}
-
-.kpw-page__wrapper {
+.page__wrapper {
     display: flex;
     flex-direction: column;
     min-width: max-content;
     min-height: 100vh;
-}
-
-.kpw-sidebar-right {
-    border-left: 1px solid var(--color-background-darker);
-    border-top: none;
-}
-
-.kpw--underline {
-    text-decoration: underline;
-}
-
-.kpw--underline:hover {
-    text-decoration: none;
 }
 
 @media (max-width: 56rem) {
@@ -185,22 +70,16 @@ body {
         overflow-x: hidden;
     }
 
-    .kpw-body {
+    .content {
         width: 100%;
     }
 
-    .kpw-content-and-sidebar__container {
+    .content-and-sidebar__container {
         grid-template-columns: 1fr;
-        margin-left: 0;
-        margin-right: 0;
+        margin-inline: 0;
     }
     
-    .kpw-page__wrapper {
+    .page__wrapper {
         min-width: 100%;
-    }
-
-    .kpw-sidebar-right {
-        border-left: none;
-        border-top: 1px solid var(--color-background-darker);
     }
 }

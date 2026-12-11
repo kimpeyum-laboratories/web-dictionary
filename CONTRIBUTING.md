@@ -46,7 +46,7 @@ Commit messages should be structured as follows:
 
 ### Type
 - **chore**: A feature-less change to the codebase.
-- **feature**: Adds a new feature to the codebase.
+- **feat**: Adds a new feature to the codebase.
 - **fix**: Updates a feature of the codebase.
 - **revert**: Reverts to a previous state of the codebase.
 

@@ -1,7 +1,7 @@
 .announcement__container {
     align-items: center;
-    background: var(--color-primary-light);
-    color: var(--color-primary-foreground);
+    background: var(--color-secondary);
+    color: var(--color-secondary-foreground);
     display: flex;
     gap: 2rem;
     justify-content: center;

@@ -38,7 +38,7 @@
     right: 0;
     top: 0;
     transform: translateX(100%);
-    transition: transform var(--transition-quick-duration);
+    transition: transform var(--transition-duration);
     width: min(28rem, 100vw);
     will-change: transform;
 }
@@ -48,8 +48,8 @@
 }
 
 .navside__container {
-    background: var(--color-primary-light);
-    color: var(--color-primary-foreground);
+    background: var(--color-secondary);
+    color: var(--color-secondary-foreground);
     display: flex;
     flex-direction: column;
     gap: 2rem;
@@ -63,7 +63,7 @@
 }
 
 .navside__button {
-    color: var(--color-primary-foreground);
+    color: var(--color-secondary-foreground);
 }
 
 .navside-list {

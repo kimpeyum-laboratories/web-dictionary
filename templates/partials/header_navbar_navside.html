@@ -5,7 +5,7 @@
 </style>
 
 <nav class="navbar" role="navigation">
-    <div class="navbar__container kpw-header">
+    <div class="navbar__container kpw-layout-inline kpw-layout-inline--sticky">
         <img class="navbar-compact__image">
 
         <nav class="navbar-list">
@@ -15,21 +15,21 @@
         <div class="navbar-list__container navbar-header-end__container">
             <nav class="navbar-list">
                 {% if user.is_authenticated %}
-                    <a class="navbar-list__item">{{ user.username }}</a>
+                    <a class="kpw-anchor navbar-list__item">{{ user.username }}</a>
                 {% endif %}
 
-                <a class="navbar-list__item">Ayuda</a>
+                <a class="kpw-anchor navbar-list__item">Ayuda</a>
             </nav>
 
             <nav class="navbar-list">
                 {% include 'partials/_sign_in_button.html' with class="navbar-list__item" %}
 
                 {% if user.is_superuser %}
-                    <a class="navbar-list__item" href="admin">Panel de administración</a>
+                    <a class="kpw-anchor navbar-list__item" href="admin">Panel de administración</a>
                 {% endif %}
             </nav>
 
-            <button class="kpw-button" id="navbar-menu-button">
+            <button class="kpw-button kpw-button--transparent" id="navbar-menu-button">
                 {% include 'svg/navigation_menu_hamburger.svg' %}
             </button>
         </div>
@@ -38,21 +38,21 @@
 
 <aside class="navside" id="navbar-menu" role="navigation">
     <div class="navside__container">
-        <div class="navside-header__container kpw-header">
+        <div class="navside-header__container kpw-layout-inline kpw-layout-inline--sticky">
             <img class="navside__image">
 
-            <button class="navside__button kpw-button" id="navside-close-button">
+            <button class="navside__button kpw-button kpw-button--transparent" id="navside-close-button">
                 {% include 'svg/navigation_close.svg' %}
             </button>
         </div>
 
         <nav class="navside-list">
             {% if user.is_authenticated %}
-                <a class="navside-list__item">{{ user.username }}</a>
+                <a class="kpw-anchor navside-list__item">{{ user.username }}</a>
             {% endif %}
-            <a class="navside-list__item">Ayuda</a>
+            <a class="kpw-anchor navside-list__item">Ayuda</a>
             {% if user.is_superuser %}
-                <a class="navside-list__item" href="admin">Panel de administración</a>
+                <a class="kpw-anchor navside-list__item" href="admin">Panel de administración</a>
             {% endif %}
         </nav>
 

@@ -1,0 +1,169 @@
+.kpw-anchor {
+    color: currentColor;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.kpw-anchor:hover {
+    text-decoration: underline;
+}
+
+.kpw-anchor--underline {
+    text-decoration: underline;
+}
+
+.kpw-anchor--underline:hover {
+    text-decoration: none;
+}
+
+.kpw-alert {
+    background: var(--color-background-alert, color-mix(in srgb, #ff0000, white 80%));
+    border-color: var(--color-alert, #ff0000);
+    border-style: solid;
+    border-radius: 2px;
+    border-width: 1px;
+    color: var(--color-alert, #ff0000);
+    font-weight: bold;
+}
+
+.kpw-alert--field {
+    border-top: none;
+    padding: 0.25rem 0.5rem;
+}
+
+.kpw-button {
+    background: var(--color-background-interactive, #eaecf0);
+    border-color: transparent;
+    border-style: solid;
+    border-radius: 2px;
+    border-width: 1px;
+    color: var(--color-background-foreground, #1f1f1f);
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    transition-property: background-color,border-color,color;
+    transition-duration: var(--transition-duration, .25s);
+    white-space: nowrap;
+}
+
+.kpw-button:hover {
+    background: var(--color-background-interactive-subtle, color-mix(in srgb, #eaecf0, white 50%));
+}
+
+.kpw-button--anchor {
+    background: transparent;
+    font: inherit;
+    padding: 0;
+}
+
+.kpw-button--anchor:hover {
+    background: transparent;
+    text-decoration: underline;
+}
+
+.kpw-button--alert {
+    background: var(--color-background-alert, color-mix(in srgb, #ff0000, white 80%));
+    border-color: var(--color-alert, #ff0000);
+    color: var(--color-alert, #ff0000);
+    font-weight: bold;
+}
+
+.kpw-button--alert:hover {
+    background: var(--color-background-alert-subtle, color-mix(in srgb, #ffa9aa, white 25%));
+}
+
+.kpw-button--primary {
+    background: var(--color-primary, #000000);
+    border-radius: 2px;
+    color: var(--color-primary-foreground, #ffffff);
+    padding: 0.5rem 1rem;
+}
+
+.kpw-button--primary:hover {
+    background: var(--color-primary-subtle, color-mix(in srgb, #000000, white 10%));
+}
+
+.kpw-button--secondary {
+    background: var(--color-secondary, #808080);
+    color: var(--color-secondary-foreground, #ffffff);
+}
+
+.kpw-button--secondary:hover {
+    background: var(--color-secondary-subtle, color-mix(in srgb, #808080, black 10%));
+}
+
+.kpw-button--subtle {
+    background: transparent;
+}
+
+.kpw-button--transparent {
+    background: transparent;
+}
+
+.kpw-button--transparent:hover {
+    background: transparent;
+}
+
+.kpw-checkbox__label {
+    display: inline-flex;
+    font-size: var(--font-size-medium, 0.875rem);
+}
+
+.kpw-field {
+    margin-top: 1rem;
+}
+
+.kpw-field__label {
+    display: flex;
+    flex-direction: column;
+    font-size: var(--font-size-medium, 0.875rem);
+    font-weight: bold;
+    padding-bottom: 0.25rem;
+}
+
+.kpw-input {
+    border-radius: 2px;
+    border-style: solid;
+    border-width: 1px;
+    font-size: var(--font-size-medium, 0.875rem);
+    overflow: hidden;
+    padding: 0.25rem 0.5rem;
+}
+
+.kpw-input:enabled {
+    background-color: var(--color-background);
+    border-color: var(--color-background-border);
+    box-shadow: inset 0 0 0 1px transparent;
+    color: var(--color-background-foreground);
+    transition-property: background-color,color,border-color,box-shadow;
+    transition-duration: var(--transition-duration);
+}
+
+.kpw-input:focus {
+    border-color: var(--color-primary);
+    box-shadow: inset 0 0 0 1px var(--color-primary);
+    outline: 0;    
+}
+
+.kpw-input:hover {
+    border-color: var(--color-background-foreground);
+}
+
+.kpw-layout-block {
+    display: flex;
+    justify-items: center;
+    padding-block: 2rem;
+}
+
+.kpw-layout-block--sticky {
+    align-content: space-between;
+}
+
+.kpw-layout-inline {
+    align-items: center;
+    display: flex;
+    padding-inline: 2rem;
+}
+
+.kpw-layout-inline--sticky {
+    justify-content: space-between;
+}

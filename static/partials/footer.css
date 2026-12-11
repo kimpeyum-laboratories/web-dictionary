@@ -1,11 +1,11 @@
 .footer-compact__container {
     background: var(--color-primary);
-    color: var(--color-primary-foreground-dark);
+    color: var(--color-primary-foreground-muted);
     padding: 0.5rem;
 }
 
 .footer__container {
-    border-top: 1px solid var(--color-background-darker);
+    border-top: 1px solid var(--color-background-border);
     padding: 2rem;
     margin-inline: auto;
     max-width: 56rem;

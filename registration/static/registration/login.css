@@ -8,7 +8,7 @@
 
 .login-form__container {
     background: var(--color-background);
-    border: 1px solid var(--color-background-darker);
+    border: 1px solid var(--color-background-border);
     padding: 2rem;
 }
 
@@ -23,8 +23,6 @@
 }
 
 .login-form__submit {
-    background: var(--color-primary);
-    color: var(--color-primary-foreground);
     justify-content: center;
     padding-block: 0.5rem;
     width: 100%;
