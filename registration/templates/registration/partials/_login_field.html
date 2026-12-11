@@ -5,7 +5,7 @@
     {{ field }}
 
     {% if field.errors %}
-        <div class="kpw-alert--field">
+        <div class="kpw-alert kpw-alert--field">
             {% for error in field.errors %}
                 <p>{{ error }}</p>
             {% endfor %}
