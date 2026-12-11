@@ -12,18 +12,41 @@ from shared.exceptions import ArticleNotFoundError
 from shared.http import serialize_article
 
 
-def _render_multiple_html(url: str, articles) -> str:
-    safe_url = html.escape(url)
-    items = "".join(
+def _html_response(body: str, status: int = 200) -> HttpResponse:
+    return HttpResponse(
+        body, status=status, content_type="text/html; charset=utf-8"
+    )
+
+
+def _article_list_items(articles) -> str:
+    return "".join(
         f'<li><a href="/entry/{html.escape(str(item.identifier))}/">'
-        f"{html.escape(item.url)} - {html.escape(item.content[:80])}</a></li>"
+        f"{html.escape(item.url)} - {html.escape(item.content[:80])}</a>"
+        "</li>"
         for item in articles
     )
+
+
+def _render_html_page(title: str, heading: str, content: str) -> str:
     return (
         '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">'
-        f"<title>{safe_url}</title></head><body>"
-        f"<h1>Artículos para {safe_url}</h1><ul>{items}</ul>"
+        f"<title>{title}</title></head><body>"
+        f"<h1>{heading}</h1>{content}"
         "</body></html>"
+    )
+
+
+def _single_json_response(result) -> JsonResponse:
+    return JsonResponse(
+        {
+            "mode": "single",
+            "article": serialize_article(
+                result.article,
+                published_html=result.published_html,
+                multimedia=list(result.multimedia),
+            ),
+        },
+        status=200,
     )
 
 
@@ -38,14 +61,8 @@ def entry(request, id):
     try:
         result = service.consult_by_id(id)
     except ArticleNotFoundError as exc:
-        return HttpResponse(
-            str(exc), status=404, content_type="text/html; charset=utf-8"
-        )
-    return HttpResponse(
-        result.published_html,
-        status=200,
-        content_type="text/html; charset=utf-8",
-    )
+        return _html_response(str(exc), status=404)
+    return _html_response(result.published_html)
 
 
 @require_GET
@@ -54,19 +71,16 @@ def article_by_url(request, url):
     try:
         result = service.consult_by_url(url)
     except ArticleNotFoundError as exc:
-        return HttpResponse(
-            str(exc), status=404, content_type="text/html; charset=utf-8"
-        )
+        return _html_response(str(exc), status=404)
     if result.mode == "multiple":
-        body = _render_multiple_html(url, result.articles)
-        return HttpResponse(
-            body, status=200, content_type="text/html; charset=utf-8"
+        safe_url = html.escape(url)
+        body = _render_html_page(
+            safe_url,
+            f"Artículos para {safe_url}",
+            f"<ul>{_article_list_items(result.articles)}</ul>",
         )
-    return HttpResponse(
-        result.published_html,
-        status=200,
-        content_type="text/html; charset=utf-8",
-    )
+        return _html_response(body)
+    return _html_response(result.published_html)
 
 
 @require_GET
@@ -87,17 +101,7 @@ def api_article_by_url(request, url):
             },
             status=200,
         )
-    return JsonResponse(
-        {
-            "mode": "single",
-            "article": serialize_article(
-                result.article,
-                published_html=result.published_html,
-                multimedia=list(result.multimedia),
-            ),
-        },
-        status=200,
-    )
+    return _single_json_response(result)
 
 
 @require_GET
@@ -107,49 +111,24 @@ def api_article_by_id(request, article_id):
         result = service.consult_by_id(article_id)
     except ArticleNotFoundError as exc:
         return JsonResponse({"detail": str(exc)}, status=404)
-
-    return JsonResponse(
-        {
-            "mode": "single",
-            "article": serialize_article(
-                result.article,
-                published_html=result.published_html,
-                multimedia=list(result.multimedia),
-            ),
-        },
-        status=200,
-    )
-
-
-def _render_search_html(result) -> str:
-    safe_query = html.escape(result.query)
-    if result.message:
-        content = f"<p>{html.escape(result.message)}</p>"
-    else:
-        items = "".join(
-            f'<li><a href="/entry/{html.escape(str(item.identifier))}/">'
-            f"{html.escape(item.url)} - {html.escape(item.content[:80])}</a>"
-            "</li>"
-            for item in result.articles
-        )
-        content = f"<ul>{items}</ul>"
-    return (
-        '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">'
-        f"<title>Búsqueda: {safe_query}</title></head><body>"
-        f"<h1>Resultados para {safe_query}</h1>{content}"
-        "</body></html>"
-    )
+    return _single_json_response(result)
 
 
 @require_GET
 def search(request):
     query = request.GET.get("q", "")
     result = ArticleSearchService().search(query)
-    return HttpResponse(
-        _render_search_html(result),
-        status=200,
-        content_type="text/html; charset=utf-8",
+    safe_query = html.escape(result.query)
+    if result.message:
+        content = f"<p>{html.escape(result.message)}</p>"
+    else:
+        content = f"<ul>{_article_list_items(result.articles)}</ul>"
+    body = _render_html_page(
+        f"Búsqueda: {safe_query}",
+        f"Resultados para {safe_query}",
+        content,
     )
+    return _html_response(body)
 
 
 @require_GET

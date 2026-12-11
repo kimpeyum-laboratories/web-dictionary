@@ -1,7 +1,5 @@
 """Vistas web y endpoints JSON para inicio de sesión y gestión de sesión."""
 
-import json
-
 from django.conf import settings
 from django.contrib.auth import get_user_model, login
 from django.http import JsonResponse
@@ -18,6 +16,7 @@ from shared.exceptions import (
     PasswordChangeRequiredError,
     ValidationError,
 )
+from shared.http import parse_json_body
 
 
 def _client_ip(request) -> str | None:
@@ -110,13 +109,9 @@ class ChangeDefaultPasswordView(FormView):
 @require_POST
 def api_login(request):
     """Endpoint JSON de autenticación (CU-05)."""
-    try:
-        payload = json.loads(request.body.decode("utf-8"))
-    except (ValueError, UnicodeDecodeError):
-        return JsonResponse({"detail": "JSON inválido."}, status=400)
-
-    if not isinstance(payload, dict):
-        return JsonResponse({"detail": "Cuerpo JSON inválido."}, status=400)
+    payload, error_resp = parse_json_body(request)
+    if error_resp is not None:
+        return error_resp
 
     identifier = str(
         payload.get("identifier") or payload.get("username") or ""
