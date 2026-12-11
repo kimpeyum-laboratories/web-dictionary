@@ -43,3 +43,7 @@ class PasswordChangeRequiredError(DomainError):
 
 class AuthorizationError(DomainError):
     """Se lanza cuando el rol del usuario no tiene permisos suficientes."""
+
+
+class PublicationError(DomainError):
+    """Se lanza cuando falla la generación de la página publicada."""
