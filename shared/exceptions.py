@@ -36,6 +36,10 @@ class AccountLockedError(DomainError):
 class PasswordChangeRequiredError(DomainError):
     """Se lanza cuando el usuario conserva la contraseña por defecto."""
 
+    def __init__(self, message: str, user=None):
+        super().__init__(message)
+        self.user = user
+
 
 class AuthorizationError(DomainError):
     """Se lanza cuando el rol del usuario no tiene permisos suficientes."""
