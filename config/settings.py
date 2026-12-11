@@ -33,6 +33,8 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    "dictionary",
+    "manage",
     "registration",
     "django.contrib.admin",
     "django.contrib.auth",

@@ -25,18 +25,18 @@ class EntryWrittenForm(BaseUniqueModel):
     phonetic_form = models.CharField(blank=True, max_length=255)
 
 
-class EntryAudioForm(BaseUniqueModel):
-    entry = models.ForeignKey(
-        Entry,
-        on_delete=models.CASCADE,
-        related_name="pronounced_as",
-    )
-    source = models.ForeignKey(
-        Source,
-        on_delete=models.PROTECT,
-        related_name="resources",
-    )
-    phonetic_form = models.CharField(blank=True, max_length=255)
+# class EntryAudioForm(BaseUniqueModel):
+#     entry = models.ForeignKey(
+#         Entry,
+#         on_delete=models.CASCADE,
+#         related_name="pronounced_as",
+#     )
+#     source = models.ForeignKey(
+#         Source,
+#         on_delete=models.PROTECT,
+#         related_name="resources",
+#     )
+#     phonetic_form = models.CharField(blank=True, max_length=255)
 
 
 class Article(BaseUniqueModel):
@@ -94,9 +94,9 @@ class ExampleWrittenForm(BaseUniqueModel):
     )
 
 
-class ExampleAudioForm(BaseUniqueModel):
-    example = models.ForeignKey(
-        Example,
-        on_delete=models.CASCADE,
-        related_name="pronounced_as",
-    )
+# class ExampleAudioForm(BaseUniqueModel):
+#     example = models.ForeignKey(
+#         Example,
+#         on_delete=models.CASCADE,
+#         related_name="pronounced_as",
+#     )

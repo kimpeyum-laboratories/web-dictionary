@@ -4,16 +4,16 @@
     --color-primary: #0135ad;
     --color-primary-foreground: #ffffff;
     --color-primary-foreground-muted: color-mix(in srgb, var(--color-primary-foreground), black 20%);
-    --color-primary-subtle: color-mix(in srgb, --color-primary, white 10%);
+    --color-primary-subtle: color-mix(in srgb, var(--color-primary), white 20%);
 
     --color-secondary: #75aadb;
     --color-secondary-foreground: #1f1f1f;
     --color-secondary-foreground-muted: color-mix(in srgb, var(--color-secondary-foreground), white 20%);
-    --color-secondary-subtle: color-mix(in srgb, --color-secondary, white 10%);
+    --color-secondary-subtle: color-mix(in srgb, var(--color-secondary), white 20%);
     
     --color-background: #ffffff;
     --color-background-interactive: #eaecf0;
-    --color-background-interactive-subtle: color-mix(in srgb, --color-background-interactive-subtle, white 20%);
+    --color-background-interactive-subtle: color-mix(in srgb, var(--color-background-interactive-subtle), white 20%);
     --color-background-border: color-mix(in srgb, var(--color-background), black 20%);
     
     --color-background-foreground: #1f1f1f;
@@ -22,7 +22,7 @@
     --color-alert: #ff0000;
 
     --color-background-alert: color-mix(in srgb, var(--color-alert), white 80%);
-    --color-background-alert-subtle: color-mix(in srgb, var(--color-background-alert), white 10%);
+    --color-background-alert-subtle: color-mix(in srgb, var(--color-background-alert), white 20%);
     
     --font-size-medium: 0.875rem;
     
