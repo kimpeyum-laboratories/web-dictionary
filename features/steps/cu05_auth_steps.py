@@ -87,12 +87,6 @@ def step_assert_role_capabilities(context, expected_role):
     assert "create_article" in payload["capabilities"]
 
 
-@then('el sistema informa "{message}"')
-def step_assert_error_message(context, message):
-    assert context.response.status_code == 401
-    assert context.response.json()["detail"] == message
-
-
 @then("no inicia la sesión")
 def step_assert_no_session(context):
     session_resp = context.test.client.get("/api/auth/session/")
