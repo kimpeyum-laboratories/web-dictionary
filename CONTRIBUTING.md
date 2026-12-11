@@ -10,8 +10,8 @@ Please follow these coding standards when writing code.
 - Unless otherwise specified, follow [Django Template style](https://docs.djangoproject.com/en/dev/internals/contributing/writing-code/coding-style/#template-style).
 
 ### CSS Style
-- Global classes (the ones in `static/base.css`) should be prefixed with `kpw-`.
 - Global classes should be generic and cover generic use cases.
+- Design system component classes are prefixed with `kpw-` and go in `static/kolkopiw.css`.
 - Class names should roughly follow BEM conventions.
 - Class properties should be alphabetically ordered, except for `width` and `height` properties which always should be `width` before `height`.
 
