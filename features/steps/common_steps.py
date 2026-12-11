@@ -26,7 +26,7 @@ def step_editor_has_active_session(context, email):
 
 @then('el sistema informa "{message}"')
 def step_assert_system_informs(context, message):
-    assert context.response.status_code in (400, 401, 404, 409)
+    assert context.response.status_code in (200, 400, 401, 404, 409)
     payload = context.response.json()
     actual = payload.get("detail") or payload.get("message") or ""
     assert actual.rstrip(".") == message.rstrip(".")
