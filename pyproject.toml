@@ -14,7 +14,13 @@ markers = [
 
 [tool.coverage.run]
 branch = true
-source = ["dictionary", "manage", "registration", "shared"]
+relative_files = true
+include = [
+    "dictionary/*",
+    "manage/*",
+    "registration/*",
+    "shared/*",
+]
 omit = [
     "*/migrations/*",
     "*/tests/*",
