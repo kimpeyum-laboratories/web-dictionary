@@ -1,0 +1,474 @@
+{
+    "project_key":  "web-dictionary",
+    "project_name":  "Web Dictionary - Mapudungun CMS",
+    "sonarqube_version":  "26.12.0.136340",
+    "analyzed_at":  "2026-12-11T21:30:44.1896073-03:00",
+    "scm_revision":  "753a48e57c523617c17a1302802561c0c0c0d785",
+    "dashboard_url":  "http://localhost:9000/dashboard?id=web-dictionary",
+    "quality_gate":  {
+                         "status":  "OK",
+                         "conditions":  [
+
+                                        ],
+                         "ignoredConditions":  false,
+                         "caycStatus":  "compliant"
+                     },
+    "measures":  {
+                     "branch_coverage":  "81.6",
+                     "bugs":  "0",
+                     "code_smells":  "0",
+                     "coverage":  "92.2",
+                     "duplicated_blocks":  "0",
+                     "duplicated_lines_density":  "0.0",
+                     "line_coverage":  "94.3",
+                     "ncloc":  "1877",
+                     "reliability_rating":  "1.0",
+                     "security_hotspots":  "0",
+                     "security_rating":  "1.0",
+                     "software_quality_maintainability_issues":  "0",
+                     "software_quality_maintainability_rating":  "1.0",
+                     "software_quality_reliability_issues":  "0",
+                     "software_quality_reliability_rating":  "1.0",
+                     "software_quality_security_issues":  "0",
+                     "software_quality_security_rating":  "1.0",
+                     "sqale_index":  "0",
+                     "sqale_rating":  "1.0",
+                     "violations":  "0",
+                     "vulnerabilities":  "0"
+                 },
+    "files":  [
+                  {
+                      "path":  "config/settings.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "ncloc":  "86"
+                                   }
+                  },
+                  {
+                      "path":  "config/urls.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "ncloc":  "8"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/admin.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "ncloc":  "1"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/apps.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "ncloc":  "4"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/constants.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "coverage":  "100.0",
+                                       "line_coverage":  "100.0",
+                                       "ncloc":  "5"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/models.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "coverage":  "85.0",
+                                       "line_coverage":  "85.0",
+                                       "ncloc":  "111"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/publishing.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "branch_coverage":  "83.3",
+                                       "coverage":  "98.1",
+                                       "line_coverage":  "100.0",
+                                       "ncloc":  "62"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/repositories.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "branch_coverage":  "85.0",
+                                       "coverage":  "95.3",
+                                       "line_coverage":  "98.5",
+                                       "ncloc":  "168"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/search.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "branch_coverage":  "100.0",
+                                       "coverage":  "100.0",
+                                       "line_coverage":  "100.0",
+                                       "ncloc":  "35"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/services.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "branch_coverage":  "100.0",
+                                       "coverage":  "100.0",
+                                       "line_coverage":  "100.0",
+                                       "ncloc":  "54"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/templates/dictionary/entry.html",
+                      "language":  "web",
+                      "measures":  {
+                                       "ncloc":  "5"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/templates/dictionary/index.html",
+                      "language":  "web",
+                      "measures":  {
+                                       "ncloc":  "3"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/templates/dictionary/partials/_sidebar_global_content.html",
+                      "language":  "web",
+                      "measures":  {
+                                       "ncloc":  "0"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/templates/dictionary/partials/entry/article.html",
+                      "language":  "web",
+                      "measures":  {
+                                       "ncloc":  "0"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/templates/dictionary/partials/entry/article_complex_form.html",
+                      "language":  "web",
+                      "measures":  {
+                                       "ncloc":  "0"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/templates/dictionary/partials/entry/article_example.html",
+                      "language":  "web",
+                      "measures":  {
+                                       "ncloc":  "0"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/templates/dictionary/partials/entry/article_sense.html",
+                      "language":  "web",
+                      "measures":  {
+                                       "ncloc":  "0"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/templates/dictionary/partials/entry/sidebar_navigation.html",
+                      "language":  "web",
+                      "measures":  {
+                                       "ncloc":  "0"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/templates/dictionary/partials/entry/sidebar_search_results.html",
+                      "language":  "web",
+                      "measures":  {
+                                       "ncloc":  "0"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/templates/dictionary/partials/entry/written_form.html",
+                      "language":  "web",
+                      "measures":  {
+                                       "ncloc":  "0"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/templates/dictionary/partials/header_search.html",
+                      "language":  "web",
+                      "measures":  {
+                                       "ncloc":  "0"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/templates/dictionary/partials/search/result.html",
+                      "language":  "web",
+                      "measures":  {
+                                       "ncloc":  "0"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/templates/dictionary/search.html",
+                      "language":  "web",
+                      "measures":  {
+                                       "ncloc":  "5"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/urls.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "coverage":  "100.0",
+                                       "line_coverage":  "100.0",
+                                       "ncloc":  "26"
+                                   }
+                  },
+                  {
+                      "path":  "dictionary/views.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "branch_coverage":  "83.3",
+                                       "coverage":  "94.9",
+                                       "line_coverage":  "95.8",
+                                       "ncloc":  "119"
+                                   }
+                  },
+                  {
+                      "path":  "manage/admin.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "ncloc":  "1"
+                                   }
+                  },
+                  {
+                      "path":  "manage/apps.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "ncloc":  "4"
+                                   }
+                  },
+                  {
+                      "path":  "manage/forms.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "ncloc":  "0"
+                                   }
+                  },
+                  {
+                      "path":  "manage/models.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "coverage":  "100.0",
+                                       "line_coverage":  "100.0",
+                                       "ncloc":  "1"
+                                   }
+                  },
+                  {
+                      "path":  "manage/services.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "branch_coverage":  "70.6",
+                                       "coverage":  "85.4",
+                                       "line_coverage":  "90.6",
+                                       "ncloc":  "223"
+                                   }
+                  },
+                  {
+                      "path":  "manage/urls.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "coverage":  "100.0",
+                                       "line_coverage":  "100.0",
+                                       "ncloc":  "22"
+                                   }
+                  },
+                  {
+                      "path":  "manage/views.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "branch_coverage":  "64.3",
+                                       "coverage":  "84.3",
+                                       "line_coverage":  "88.0",
+                                       "ncloc":  "125"
+                                   }
+                  },
+                  {
+                      "path":  "registration/admin.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "ncloc":  "1"
+                                   }
+                  },
+                  {
+                      "path":  "registration/apps.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "ncloc":  "4"
+                                   }
+                  },
+                  {
+                      "path":  "registration/forms.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "branch_coverage":  "83.3",
+                                       "coverage":  "93.1",
+                                       "line_coverage":  "95.7",
+                                       "ncloc":  "63"
+                                   }
+                  },
+                  {
+                      "path":  "registration/models.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "coverage":  "91.7",
+                                       "line_coverage":  "91.7",
+                                       "ncloc":  "50"
+                                   }
+                  },
+                  {
+                      "path":  "registration/permissions.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "branch_coverage":  "95.0",
+                                       "coverage":  "95.5",
+                                       "line_coverage":  "95.7",
+                                       "ncloc":  "59"
+                                   }
+                  },
+                  {
+                      "path":  "registration/repositories.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "branch_coverage":  "87.5",
+                                       "coverage":  "97.5",
+                                       "line_coverage":  "98.6",
+                                       "ncloc":  "137"
+                                   }
+                  },
+                  {
+                      "path":  "registration/services.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "branch_coverage":  "95.8",
+                                       "coverage":  "97.9",
+                                       "line_coverage":  "98.6",
+                                       "ncloc":  "139"
+                                   }
+                  },
+                  {
+                      "path":  "registration/static/registration/login.css",
+                      "language":  "css",
+                      "measures":  {
+                                       "ncloc":  "40"
+                                   }
+                  },
+                  {
+                      "path":  "registration/templates/registration/change_password.html",
+                      "language":  "web",
+                      "measures":  {
+                                       "ncloc":  "27"
+                                   }
+                  },
+                  {
+                      "path":  "registration/templates/registration/login.html",
+                      "language":  "web",
+                      "measures":  {
+                                       "ncloc":  "29"
+                                   }
+                  },
+                  {
+                      "path":  "registration/templates/registration/partials/_login_checkbox_field.html",
+                      "language":  "web",
+                      "measures":  {
+                                       "ncloc":  "13"
+                                   }
+                  },
+                  {
+                      "path":  "registration/templates/registration/partials/_login_field.html",
+                      "language":  "web",
+                      "measures":  {
+                                       "ncloc":  "13"
+                                   }
+                  },
+                  {
+                      "path":  "registration/urls.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "coverage":  "100.0",
+                                       "line_coverage":  "100.0",
+                                       "ncloc":  "18"
+                                   }
+                  },
+                  {
+                      "path":  "registration/views.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "branch_coverage":  "56.3",
+                                       "coverage":  "86.9",
+                                       "line_coverage":  "92.3",
+                                       "ncloc":  "141"
+                                   }
+                  },
+                  {
+                      "path":  "shared/admin.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "ncloc":  "1"
+                                   }
+                  },
+                  {
+                      "path":  "shared/apps.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "ncloc":  "4"
+                                   }
+                  },
+                  {
+                      "path":  "shared/exceptions.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "coverage":  "100.0",
+                                       "line_coverage":  "100.0",
+                                       "ncloc":  "18"
+                                   }
+                  },
+                  {
+                      "path":  "shared/http.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "branch_coverage":  "83.3",
+                                       "coverage":  "82.6",
+                                       "line_coverage":  "82.4",
+                                       "ncloc":  "33"
+                                   }
+                  },
+                  {
+                      "path":  "shared/models.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "coverage":  "100.0",
+                                       "line_coverage":  "100.0",
+                                       "ncloc":  "8"
+                                   }
+                  },
+                  {
+                      "path":  "shared/text.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "branch_coverage":  "100.0",
+                                       "coverage":  "100.0",
+                                       "line_coverage":  "100.0",
+                                       "ncloc":  "10"
+                                   }
+                  },
+                  {
+                      "path":  "shared/views.py",
+                      "language":  "py",
+                      "measures":  {
+                                       "coverage":  "0.0",
+                                       "line_coverage":  "0.0",
+                                       "ncloc":  "1"
+                                   }
+                  }
+              ]
+}
